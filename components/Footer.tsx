@@ -12,7 +12,7 @@ export default function Footer() {
       <div className="ftr-grid">
         <div className="about">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <Link className="logo" href="/" aria-label="Procor home"><img src="/assets/procor-logo.svg" alt="Procor" width={130} height={60} loading="lazy" /></Link>
+          <Link className="logo" href="/" aria-label="Procor home"><img src="/assets/procor-logo.svg" alt="Procor" width={154} height={44} loading="lazy" /></Link>
           <p>Procor Compliance Solutions LLP runs payroll, statutory compliance, HR operations, accounting, taxation and corporate advisory for businesses across India.</p>
           <div className="social">{SITE.social.map((s) => <a key={s.name} href={s.url} target="_blank" rel="noopener" aria-label={`Procor on ${s.name}`}><Icon name={SOC_ICON[s.name]} /></a>)}</div>
         </div>

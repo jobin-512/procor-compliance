@@ -9,9 +9,9 @@ F='/usr/share/fonts/truetype/dejavu/'
 pdfmetrics.registerFont(TTFont('Sans',F+'DejaVuSans.ttf')); pdfmetrics.registerFont(TTFont('Sans-B',F+'DejaVuSans-Bold.ttf'))
 from reportlab.pdfbase.pdfmetrics import registerFontFamily
 registerFontFamily('Sans',normal='Sans',bold='Sans-B',italic='Sans',boldItalic='Sans-B')
-NAVY=colors.HexColor('#0B2C5F'); ORANGE=colors.HexColor('#F06A0F'); INK=colors.HexColor('#0E1B33'); MUTED=colors.HexColor('#52617A')
-LINE=colors.HexColor('#DCE3EE'); PAPER=colors.HexColor('#F5F7FB'); ORINK=colors.HexColor('#B44A00')
-LOGO='logo-print.jpg'  # 752px, flattened on white: public/assets/procor-logo.png sized for print
+NAVY=colors.HexColor('#022C62'); ORANGE=colors.HexColor('#0261D9'); ON_NAVY=colors.HexColor('#3D8BFF'); INK=colors.HexColor('#0E1B33'); MUTED=colors.HexColor('#52617A')
+LINE=colors.HexColor('#DCE3EE'); PAPER=colors.HexColor('#F5F7FB'); ORINK=colors.HexColor('#0250B4')  # ORANGE/ORINK keep their old names; values follow the 2026 blue logo
+LOGO='logo-print.jpg'  # horizontal logo flattened on white (made by scripts/brand_assets.py)
 W,H=A4; M=18*mm
 ST={
  'h1':ParagraphStyle('h1',fontName='Sans-B',fontSize=22,leading=27,textColor=INK,spaceAfter=6),
@@ -27,7 +27,7 @@ def bracket(c,x,y,s=16,w=3.5):
 def page_chrome(footer_note):
     def draw(c,doc):
         c.saveState()
-        c.drawImage(LOGO,M,H-M-11*mm,width=24*mm,height=11*mm,preserveAspectRatio=True,mask='auto')
+        c.drawImage(LOGO,M,H-M-10*mm,width=35*mm,height=10*mm,preserveAspectRatio=True,mask='auto')
         c.setFont('Sans',7.5); c.setFillColor(MUTED)
         c.drawRightString(W-M,H-M-6*mm,footer_note)
         c.setStrokeColor(LINE); c.setLineWidth(.6); c.line(M,14*mm,W-M,14*mm)
@@ -37,9 +37,9 @@ def page_chrome(footer_note):
     return draw
 def cover(c,title,sub,meta):
     c.setFillColor(NAVY); c.rect(0,0,W,H,stroke=0,fill=1)
-    c.setFillColor(colors.white); c.roundRect(M,H-M-40*mm,80*mm,40*mm,4*mm,stroke=0,fill=1)
-    c.drawImage(LOGO,M+4*mm,H-M-37*mm,width=72*mm,height=34*mm,preserveAspectRatio=True,mask='auto')
-    c.setStrokeColor(ORANGE); c.setLineWidth(9); c.line(W-M-40*mm,H-M,W-M,H-M); c.line(W-M,H-M+3,W-M,H-M-40*mm)
+    c.setFillColor(colors.white); c.roundRect(M,H-M-30*mm,80*mm,30*mm,4*mm,stroke=0,fill=1)
+    c.drawImage(LOGO,M+6*mm,H-M-26*mm,width=68*mm,height=22*mm,preserveAspectRatio=True,mask='auto')
+    c.setStrokeColor(ON_NAVY); c.setLineWidth(9); c.line(W-M-40*mm,H-M,W-M,H-M); c.line(W-M,H-M+3,W-M,H-M-40*mm)
     y=H*0.52
     c.setFillColor(colors.white); c.setFont('Sans-B',30)
     for line in title: c.drawString(M,y,line); y-=38

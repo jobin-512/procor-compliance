@@ -37,6 +37,7 @@ lib/                     site.ts (contact details, Calendly), services.ts, conte
 content/insights/        Articles as Markdown with front matter
 public/                  assets/, downloads/ (PDFs), api/lead.php, robots.txt, favicon
 scripts/gen-htaccess.mjs Generates public/.htaccess before each build (redirects, 404, caching)
+scripts/brand_assets.py  Rebuilds favicon, OG/article images, PDF covers and print logo from the logo SVGs
 ```
 
 ## Common edits

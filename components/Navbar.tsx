@@ -41,7 +41,7 @@ export default function Navbar() {
       <header className={`hdr${scrolled ? ' scrolled' : ''}`}><div className="wrap hdr-in">
         <Link className="logo" href="/" aria-label="Procor Compliance Solutions LLP, home">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/assets/procor-logo.svg" alt="Procor: Payroll, Compliance, Accounting & Shared Services" width={130} height={60} />
+          <img src="/assets/procor-logo.svg" alt="Procor: Payroll, Compliance, Accounting & Shared Services" width={154} height={44} />
         </Link>
         <nav className="nav" aria-label="Main">
           <Link href="/about/" aria-current={cur('/about/')}>About us</Link>
